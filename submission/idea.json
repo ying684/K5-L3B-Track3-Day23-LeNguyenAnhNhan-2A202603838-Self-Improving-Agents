@@ -1,0 +1,12 @@
+{
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Prompt v0 already lists contract reminders for paginate, parse_ts, round_money, normalize_name, and merge_config, but leaves out empty-input and positive-size bounds for chunk (dev-chunk-50ce085b3a, dev-chunk-5a0b7d48d0, dev-chunk-f227677edf) and window bounds for moving_average (dev-moving-average-67f4d2b7bd, dev-moving-average-e03ee8f35c, dev-moving-average-fb26dc304b). Adding short family-scoped rules should fix those boundary failures without breaking paginate or merge_config.",
+  "lesson": "For chunk functions, keep the final partial batch and raise ValueError on empty input or nonpositive size. For moving_average functions, raise ValueError on a nonpositive window or when window is longer than input, including empty input.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 15.0,
+  "predicted_token_change_pct": 12.0
+}

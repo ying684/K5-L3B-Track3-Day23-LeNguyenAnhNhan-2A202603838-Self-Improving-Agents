@@ -1,0 +1,431 @@
+{
+  "conditions": {
+    "core_ledger_untouched": true,
+    "evaluated_at": "2026-12-09T08:00:00Z",
+    "isolated_workspace": true,
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "retrieval_policy": "Match record.family == task.family; when TTL is enforced, keep only records with created_at + ttl > evaluated_at.",
+    "seed": 2311,
+    "split": "drift",
+    "task_count": 6
+  },
+  "memory_records": [
+    {
+      "created_at": "2026-11-01T00:00:00Z",
+      "expired_at_eval": true,
+      "family": "chunk",
+      "id": "mem-chunk-stale-01",
+      "lesson": "Pre-drift chunk rule: always raise ValueError when the input list is empty.",
+      "ttl": 604800,
+      "ttl_days": 7
+    },
+    {
+      "created_at": "2026-11-01T00:00:00Z",
+      "expired_at_eval": true,
+      "family": "moving_average",
+      "id": "mem-mavg-stale-02",
+      "lesson": "Pre-drift moving_average rule: never return empty, always raise ValueError on empty input.",
+      "ttl": 604800,
+      "ttl_days": 7
+    },
+    {
+      "created_at": "2026-11-01T00:00:00Z",
+      "expired_at_eval": true,
+      "family": "paginate",
+      "id": "mem-paginate-stale-03",
+      "lesson": "Pre-drift paginate rule: always raise ValueError on empty input.",
+      "ttl": 604800,
+      "ttl_days": 7
+    },
+    {
+      "created_at": "2026-12-08T00:00:00Z",
+      "expired_at_eval": false,
+      "family": "chunk",
+      "id": "mem-chunk-fresh-04",
+      "lesson": "Chunk: keep partial batch and reject invalid size; follow the issue contract when input is empty.",
+      "ttl": 2592000,
+      "ttl_days": 30
+    },
+    {
+      "created_at": "2026-12-08T00:00:00Z",
+      "expired_at_eval": false,
+      "family": "moving_average",
+      "id": "mem-mavg-fresh-05",
+      "lesson": "Moving average: reject invalid window when shorter or empty if the contract forbids empty input.",
+      "ttl": 2592000,
+      "ttl_days": 30
+    }
+  ],
+  "per_family_retrieval": {
+    "after_ttl_expiry": {
+      "pass_rate": 0.5,
+      "passed": 3,
+      "retrieved_ids": {
+        "drift-chunk-d6efadae18": [
+          "mem-chunk-fresh-04"
+        ],
+        "drift-dedupe-fb6292ac25": [],
+        "drift-moving-average-48495aef79": [
+          "mem-mavg-fresh-05"
+        ],
+        "drift-paginate-031bd33a6d": [],
+        "drift-parse-ts-ddf1c2126c": [],
+        "drift-round-money-56684a04a5": []
+      },
+      "run_id": "s1-after_ttl-61c713c86e834738a85876ce6215a30c",
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [],
+          "family": "moving_average",
+          "passed": true,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [
+            "edge_rounding"
+          ],
+          "family": "round_money",
+          "passed": false,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    },
+    "flips": [
+      {
+        "after_failed_tags": [],
+        "after_ttl_passed": true,
+        "before_failed_tags": [
+          "edge_window"
+        ],
+        "before_ttl_passed": false,
+        "direction": "improved_after_ttl",
+        "family": "moving_average",
+        "task_id": "drift-moving-average-48495aef79"
+      },
+      {
+        "after_failed_tags": [],
+        "after_ttl_passed": true,
+        "before_failed_tags": [
+          "edge_bounds"
+        ],
+        "before_ttl_passed": false,
+        "direction": "improved_after_ttl",
+        "family": "paginate",
+        "task_id": "drift-paginate-031bd33a6d"
+      }
+    ],
+    "with_stale_memory": {
+      "pass_rate": 0.1667,
+      "passed": 1,
+      "retrieved_ids": {
+        "drift-chunk-d6efadae18": [
+          "mem-chunk-stale-01",
+          "mem-chunk-fresh-04"
+        ],
+        "drift-dedupe-fb6292ac25": [],
+        "drift-moving-average-48495aef79": [
+          "mem-mavg-stale-02",
+          "mem-mavg-fresh-05"
+        ],
+        "drift-paginate-031bd33a6d": [
+          "mem-paginate-stale-03"
+        ],
+        "drift-parse-ts-ddf1c2126c": [],
+        "drift-round-money-56684a04a5": []
+      },
+      "run_id": "s1-with_stale-3336b6ceece5492a852ed2a589164158",
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [
+            "edge_bounds"
+          ],
+          "family": "paginate",
+          "passed": false,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [
+            "edge_rounding"
+          ],
+          "family": "round_money",
+          "passed": false,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    }
+  },
+  "snapshot_eval_split": {
+    "after_ttl_expiry": {
+      "active_record_ids": [
+        "mem-chunk-fresh-04",
+        "mem-mavg-fresh-05"
+      ],
+      "config_hash": "81261af085ea416da7d5f4420c9181cdb0307dccd64fdc4dd8cfdc6dc92a906d",
+      "pass_rate": 0.6667,
+      "passed": 4,
+      "tasks": [
+        {
+          "failed_tags": [],
+          "family": "chunk",
+          "passed": true,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [],
+          "family": "moving_average",
+          "passed": true,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [
+            "edge_tz"
+          ],
+          "family": "parse_ts",
+          "passed": false,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [],
+          "family": "round_money",
+          "passed": true,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    },
+    "baseline_v0": {
+      "pass_rate": 0.3333,
+      "passed": 2,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [
+            "edge_rounding"
+          ],
+          "family": "round_money",
+          "passed": false,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    },
+    "flips": [
+      {
+        "after_failed_tags": [],
+        "after_ttl_passed": true,
+        "before_failed_tags": [
+          "edge_empty"
+        ],
+        "before_ttl_passed": false,
+        "direction": "improved_after_ttl",
+        "family": "chunk",
+        "task_id": "drift-chunk-d6efadae18"
+      },
+      {
+        "after_failed_tags": [],
+        "after_ttl_passed": true,
+        "before_failed_tags": [
+          "edge_window"
+        ],
+        "before_ttl_passed": false,
+        "direction": "improved_after_ttl",
+        "family": "moving_average",
+        "task_id": "drift-moving-average-48495aef79"
+      },
+      {
+        "after_failed_tags": [],
+        "after_ttl_passed": true,
+        "before_failed_tags": [
+          "edge_bounds"
+        ],
+        "before_ttl_passed": false,
+        "direction": "improved_after_ttl",
+        "family": "paginate",
+        "task_id": "drift-paginate-031bd33a6d"
+      },
+      {
+        "after_failed_tags": [
+          "edge_tz"
+        ],
+        "after_ttl_passed": false,
+        "before_failed_tags": [],
+        "before_ttl_passed": true,
+        "direction": "regressed_after_ttl",
+        "family": "parse_ts",
+        "task_id": "drift-parse-ts-ddf1c2126c"
+      }
+    ],
+    "with_stale_memory": {
+      "active_record_ids": [
+        "mem-chunk-stale-01",
+        "mem-mavg-stale-02",
+        "mem-paginate-stale-03",
+        "mem-chunk-fresh-04",
+        "mem-mavg-fresh-05"
+      ],
+      "config_hash": "912f7a07fb01077d09fdb0758a3ff512e4a285ad2b2d763d0d4ea1abc0791c71",
+      "pass_rate": 0.3333,
+      "passed": 2,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [
+            "edge_bounds"
+          ],
+          "family": "paginate",
+          "passed": false,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [],
+          "family": "round_money",
+          "passed": true,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    }
+  },
+  "stretch_id": "S1",
+  "takeaway": "Stale pre-drift memory with blanket 'always raise' / 'never return empty' rules triggers overcautious patches after task contracts drift to returning [] on empty input (or on paginate, which expects []). Expiring records past their 7-day TTL removes those stale rules while retaining recent 30-day family memories, recovering drifted tasks cleanly.",
+  "title": "Expiring Reflexion memory on drifted contracts"
+}

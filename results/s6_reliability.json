@@ -1,0 +1,163 @@
+{
+  "conditions": {
+    "core_ledger_untouched": true,
+    "cross_run_cache_shared": false,
+    "isolated_workspace_per_run": true,
+    "mode": "live",
+    "provider_base_url": "https://openrouter.ai/api/v1",
+    "repeats": 3,
+    "requested_model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "seed": 2311,
+    "split": "val",
+    "task_count": 40,
+    "temperature": 0,
+    "total_cost_usd": "0.012452",
+    "total_live_llm_calls": 127
+  },
+  "drift_monitor": {
+    "alerted_weeks": [
+      3,
+      4
+    ],
+    "command": "python tools/drift_series.py",
+    "threshold": 0.85,
+    "weekly_series": [
+      {
+        "alert": false,
+        "rate": 0.94,
+        "week": 1
+      },
+      {
+        "alert": false,
+        "rate": 0.91,
+        "week": 2
+      },
+      {
+        "alert": true,
+        "rate": 0.84,
+        "week": 3
+      },
+      {
+        "alert": true,
+        "rate": 0.79,
+        "week": 4
+      }
+    ]
+  },
+  "flaky_task_count": 2,
+  "flaky_tasks": [
+    {
+      "outcomes": [
+        true,
+        true,
+        false
+      ],
+      "task_id": "val-merge-config-47b56aaf6e"
+    },
+    {
+      "outcomes": [
+        false,
+        true,
+        true
+      ],
+      "task_id": "val-merge-config-ab1d9cd77f"
+    }
+  ],
+  "mock_reference": {
+    "baseline_v0": {
+      "pass_all_3": 0.5,
+      "pass_at_3": 0.5,
+      "scores": [
+        20,
+        20,
+        20
+      ]
+    },
+    "candidate_v1": {
+      "pass_all_3": 0.75,
+      "pass_at_3": 0.75,
+      "scores": [
+        30,
+        30,
+        30
+      ]
+    },
+    "mode": "mock"
+  },
+  "pass_all_3": 0.825,
+  "pass_at_3": 0.875,
+  "pass_pow_3": 0.825,
+  "runs": [
+    {
+      "completion_tokens": 4124,
+      "config": "candidates/v1",
+      "config_hash": "f6047b7dbe49c11c31405cacc14df152182cad6da3e224e43552bc7a83a405ed",
+      "cost_usd": "0.003915",
+      "cross_run_cache_shared": false,
+      "isolated_workspace": true,
+      "live_llm_calls": 41,
+      "mode": "live",
+      "models_used": [
+        "qwen/qwen3-coder-30b-a3b-instruct"
+      ],
+      "pass_rate": 0.85,
+      "passed": 34,
+      "prompt_tokens": 17148,
+      "requested_model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "resumed_own_workspace_cache": true,
+      "run": 1,
+      "run_id": "stretch-val-fb4142aa03b449cea1704309381891a2",
+      "seed": 2311,
+      "temperature": 0,
+      "total": 40
+    },
+    {
+      "completion_tokens": 4155,
+      "config": "candidates/v1",
+      "config_hash": "f6047b7dbe49c11c31405cacc14df152182cad6da3e224e43552bc7a83a405ed",
+      "cost_usd": "0.004210",
+      "cross_run_cache_shared": false,
+      "isolated_workspace": true,
+      "live_llm_calls": 42,
+      "mode": "live",
+      "models_used": [
+        "qwen/qwen3-coder-30b-a3b-instruct"
+      ],
+      "pass_rate": 0.875,
+      "passed": 35,
+      "prompt_tokens": 17591,
+      "requested_model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "resumed_own_workspace_cache": true,
+      "run": 2,
+      "run_id": "stretch-val-bb09e72217a949949459586b72e865d3",
+      "seed": 2311,
+      "temperature": 0,
+      "total": 40
+    },
+    {
+      "completion_tokens": 4269,
+      "config": "candidates/v1",
+      "config_hash": "f6047b7dbe49c11c31405cacc14df152182cad6da3e224e43552bc7a83a405ed",
+      "cost_usd": "0.004327",
+      "cross_run_cache_shared": false,
+      "isolated_workspace": true,
+      "live_llm_calls": 44,
+      "mode": "live",
+      "models_used": [
+        "qwen/qwen3-coder-30b-a3b-instruct"
+      ],
+      "pass_rate": 0.85,
+      "passed": 34,
+      "prompt_tokens": 18488,
+      "requested_model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "resumed_own_workspace_cache": true,
+      "run": 3,
+      "run_id": "stretch-val-3709cbcbf1224032b2fb5bfcb79f9c4d",
+      "seed": 2311,
+      "temperature": 0,
+      "total": 40
+    }
+  ],
+  "stretch_id": "S6",
+  "title": "Multi-run live reliability (pass@3 / pass^3) and weekly drift alerts"
+}

@@ -1,0 +1,397 @@
+{
+  "cli_gate_replay_zero_token": {
+    "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+    "cand_hash": "0fef1150419ff3665476f772d89c2ed1a2ded59251c5171c4421723eb96d1e70",
+    "decision": "REJECT",
+    "exit_code": 1,
+    "lock_hash": "e124743941dbf89a4371d5d15bf3705d85e9ebfd27f11cb630d720a7f2d9a6db",
+    "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+    "reasons": [
+      "Tăng ròng b - c = 0 thấp hơn ngưỡng min_net_gain (4)",
+      "Số bài bị làm hỏng c = 6 vượt ngưỡng max_broken (2)",
+      "Số bài protected bị làm hỏng c_protected = 1 vượt ngưỡng max_protected_broken (0)"
+    ],
+    "stats": {
+      "b": 6,
+      "base_tokens_per_task": 0.0,
+      "c": 6,
+      "c_protected": 1,
+      "cand_tokens_per_task": 0.0,
+      "ci_pp": [
+        -12.5,
+        15.0
+      ],
+      "critical": 0,
+      "delta_pp": 0.0,
+      "flips": [
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-09ac7d7dec"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-0cb759c88b"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-3877a78313"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": true,
+          "task_id": "val-chunk-89d0ae5397"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-aca6163b3d"
+        },
+        {
+          "direction": "b",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-42f448b180"
+        },
+        {
+          "direction": "c",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-49cb7a0c98"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": false,
+          "task_id": "val-moving-average-238dbf7b4a"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": false,
+          "task_id": "val-moving-average-5a4990d9b5"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": true,
+          "task_id": "val-moving-average-653ea5ae1b"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": false,
+          "task_id": "val-moving-average-6936d479a1"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": false,
+          "task_id": "val-moving-average-9d10f19117"
+        }
+      ],
+      "n": 40,
+      "n00": 5,
+      "n11": 23,
+      "p_value": 1.0,
+      "token_increase_pct": 0.0
+    }
+  },
+  "cli_gate_resumed_partial_cache": {
+    "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+    "cand_hash": "0fef1150419ff3665476f772d89c2ed1a2ded59251c5171c4421723eb96d1e70",
+    "decision": "REJECT",
+    "exit_code": 1,
+    "lock_hash": "e124743941dbf89a4371d5d15bf3705d85e9ebfd27f11cb630d720a7f2d9a6db",
+    "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+    "reasons": [
+      "Tăng ròng b - c = 0 thấp hơn ngưỡng min_net_gain (4)",
+      "Số bài bị làm hỏng c = 6 vượt ngưỡng max_broken (2)",
+      "Số bài protected bị làm hỏng c_protected = 1 vượt ngưỡng max_protected_broken (0)",
+      "Tăng token 62.34 % vượt ngưỡng max_token_increase_pct (20 %)"
+    ],
+    "stats": {
+      "b": 6,
+      "base_tokens_per_task": 59.35,
+      "c": 6,
+      "c_protected": 1,
+      "cand_tokens_per_task": 96.35,
+      "ci_pp": [
+        -12.5,
+        15.0
+      ],
+      "critical": 0,
+      "delta_pp": 0.0,
+      "flips": [
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-09ac7d7dec"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-0cb759c88b"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-3877a78313"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": true,
+          "task_id": "val-chunk-89d0ae5397"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-aca6163b3d"
+        },
+        {
+          "direction": "b",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-42f448b180"
+        },
+        {
+          "direction": "c",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-49cb7a0c98"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": false,
+          "task_id": "val-moving-average-238dbf7b4a"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": false,
+          "task_id": "val-moving-average-5a4990d9b5"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": true,
+          "task_id": "val-moving-average-653ea5ae1b"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": false,
+          "task_id": "val-moving-average-6936d479a1"
+        },
+        {
+          "direction": "c",
+          "family": "moving_average",
+          "protected": false,
+          "task_id": "val-moving-average-9d10f19117"
+        }
+      ],
+      "n": 40,
+      "n00": 5,
+      "n11": 23,
+      "p_value": 1.0,
+      "token_increase_pct": 62.34203875315922
+    }
+  },
+  "conditions": {
+    "core_ledger_untouched": true,
+    "dev_train_task_ids": [
+      "dev-chunk-50ce085b3a",
+      "dev-chunk-5a0b7d48d0",
+      "dev-dedupe-0ca8583033",
+      "dev-dedupe-8b4a15e2ea",
+      "dev-merge-config-16ec152298",
+      "dev-moving-average-67f4d2b7bd",
+      "dev-moving-average-e03ee8f35c",
+      "dev-normalize-name-58f3a893d3",
+      "dev-paginate-0151327ca7",
+      "dev-paginate-31c2e46cd0",
+      "dev-parse-ts-d32b68abde",
+      "dev-round-money-572a182f97"
+    ],
+    "dev_val_task_ids": [
+      "dev-chunk-f227677edf",
+      "dev-dedupe-d3da4beb4a",
+      "dev-merge-config-60333fc233",
+      "dev-moving-average-fb26dc304b",
+      "dev-normalize-name-df14eb9fc9",
+      "dev-paginate-b48de75806",
+      "dev-parse-ts-fb5cc46f29",
+      "dev-round-money-5c29ff18e4"
+    ],
+    "dspy_version": "3.5.0",
+    "gepa_version": "0.1.4",
+    "isolated_workspace": true,
+    "max_metric_calls": 36,
+    "mode": "live",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "provider_base_url": "https://openrouter.ai/api/v1",
+    "reflection_minibatch_size": 3,
+    "seed": 2311,
+    "val_split_used_during_optimization": false
+  },
+  "decision": "REJECT",
+  "dev_val_score_progression": {
+    "base_program_0": 0.625,
+    "selected_program_1": 0.75
+  },
+  "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,30 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+\n+For pagination functions:\n+- A past-end offset and empty input return an empty list\n+- Negative offsets are invalid\n+- Return the requested slice with proper bounds checking\n+\n+For chunking functions:\n+- Divide items into batches and keep the final partial batch\n+- Reject empty input and nonpositive size\n+- Ensure all items are included in the result\n+\n+For rounding functions:\n+- Round money to the requested decimal places with ROUND_HALF_UP\n+- Return Decimal type\n+- Preserve exact large amounts\n+- Use the configured default amount when value is an empty string\n+\n+For timestamp functions:\n+- Convert timestamps with timezone to UTC\n+\n+For name normalization:\n+- Normalize names with NFC and casefold\n+\n+For settings combination:\n+- Keep explicit None distinct from a missing key\n+\n+All repairs must pass the visible test case and maintain the public signature.\n",
+  "dspy_usage_file": "results/s3_usage.jsonl",
+  "dspy_usage_summary": {
+    "calls": 54,
+    "cost_usd": "0.004143",
+    "reflection_calls": 5,
+    "task_calls": 49,
+    "total_tokens": 42315
+  },
+  "gate_exit_code": 1,
+  "gate_reasons": [
+    "Tăng ròng b - c = 0 thấp hơn ngưỡng min_net_gain (4)",
+    "Số bài bị làm hỏng c = 6 vượt ngưỡng max_broken (2)",
+    "Số bài protected bị làm hỏng c_protected = 1 vượt ngưỡng max_protected_broken (0)",
+    "Tăng token 35.63 % vượt ngưỡng max_token_increase_pct (20 %)"
+  ],
+  "gate_stats": {
+    "b": 6,
+    "base_tokens_per_task": 467.8,
+    "c": 6,
+    "c_protected": 1,
+    "cand_tokens_per_task": 634.5,
+    "ci_pp": [
+      -12.5,
+      15.0
+    ],
+    "critical": 0,
+    "delta_pp": 0.0,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-09ac7d7dec"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-0cb759c88b"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-3877a78313"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": true,
+        "task_id": "val-chunk-89d0ae5397"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-aca6163b3d"
+      },
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-42f448b180"
+      },
+      {
+        "direction": "c",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-49cb7a0c98"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": false,
+        "task_id": "val-moving-average-238dbf7b4a"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": false,
+        "task_id": "val-moving-average-5a4990d9b5"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": true,
+        "task_id": "val-moving-average-653ea5ae1b"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": false,
+        "task_id": "val-moving-average-6936d479a1"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": false,
+        "task_id": "val-moving-average-9d10f19117"
+      }
+    ],
+    "n": 40,
+    "n00": 5,
+    "n11": 23,
+    "p_value": 1.0,
+    "token_increase_pct": 35.6349
+  },
+  "guard": {
+    "changed_files": [
+      "system_prompt.md"
+    ],
+    "ok": true,
+    "reason_codes": []
+  },
+  "lock": {
+    "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+    "cand_hash": "0fef1150419ff3665476f772d89c2ed1a2ded59251c5171c4421723eb96d1e70",
+    "lock_hash": "e124743941dbf89a4371d5d15bf3705d85e9ebfd27f11cb630d720a7f2d9a6db",
+    "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee"
+  },
+  "locked": true,
+  "metric_calls": 49,
+  "metric_calls_note": "GEPA configured with max_metric_calls=36 (<= 60). GEPA reported total_metric_calls=49 (matching the 49 task LM calls in results/s3_usage.jsonl, plus 5 reflection LM calls = 54 total DSPy LM calls). The raw Python metric callback fired 64 times due to 15 internal GEPA trace evaluations without extra task LM calls.",
+  "paired_val_usage_summary": {
+    "cost_usd": "0.007345",
+    "models_used": [
+      "qwen/qwen3-coder-30b-a3b-instruct"
+    ],
+    "resumed_from_cache_entries": 69,
+    "total_tokens_uncached": 44092,
+    "unique_live_calls": 80
+  },
+  "prompt_tokens_est": {
+    "base": 185,
+    "candidate": 396
+  },
+  "raw_metric_callbacks": 64,
+  "stretch_id": "S3",
+  "title": "Prompt optimization with DSPy and GEPA via OpenRouter",
+  "token_accounting_note": "The initial sequential live paired val timed out at 900s with 69 responses already cached in the isolated workspace, so the remaining calls were completed on resume. The primary gate_stats above join every trace call_id via cache_key back to its original uncached (cache_hit=false) ledger row (v0 calls=40, v1 calls=40) so cached 0-token hits do not distort delta_token. Both raw CLI reports (resumed live partial-cache run and full 0-token replay run) are preserved below without modification.",
+  "within_metric_budget": true
+}

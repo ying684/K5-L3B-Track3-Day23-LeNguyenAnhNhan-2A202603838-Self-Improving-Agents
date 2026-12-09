@@ -1,0 +1,217 @@
+{
+  "baseline_v0": {
+    "val": {
+      "avg_tokens_per_task": 466.55,
+      "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+      "pass_rate": 0.5,
+      "passed": 20,
+      "run_id": "stretch-val-8ee61969e32c48e79a213920dbba3c9f",
+      "total": 40
+    },
+    "val_b": {
+      "avg_tokens_per_task": 459.05,
+      "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+      "pass_rate": 0.35,
+      "passed": 7,
+      "run_id": "stretch-val_b-b942bd1fca8542f6b45389fccd896fc5",
+      "total": 20
+    }
+  },
+  "candidates": [
+    {
+      "added_line": "For chunk functions, keep the partial batch and reject nonpositive size.",
+      "candidate": "s2_cand_1",
+      "guard_ok": true,
+      "val": {
+        "avg_tokens_per_task": 486.48,
+        "config_hash": "5bfeafbf37d6d7fcc0832024f72da043590a83be7f94042a9172dee52ac40b7f",
+        "pass_rate": 0.575,
+        "passed": 23,
+        "run_id": "stretch-val-8f767cf7112249e381c5ca5bfde24847",
+        "total": 40
+      }
+    },
+    {
+      "added_line": "Chunk must preserve partial batch and reject invalid size; check edge limits.",
+      "candidate": "s2_cand_2",
+      "guard_ok": true,
+      "val": {
+        "avg_tokens_per_task": 487.48,
+        "config_hash": "5934415548c445256d7327e6eab7fa35855fee990f8114c188e1db03a89e4ae0",
+        "pass_rate": 0.625,
+        "passed": 25,
+        "run_id": "stretch-val-9a60c08c95bf4dc994648e54fdfe7b2e",
+        "total": 40
+      }
+    },
+    {
+      "added_line": "Chunk: keep partial batch and reject invalid size. Moving average: reject invalid window when empty.",
+      "candidate": "s2_cand_3",
+      "guard_ok": true,
+      "val": {
+        "avg_tokens_per_task": 494.5,
+        "config_hash": "189168f810a37f31a1dbcc997abe507779abb717c6da91aedb55a43f77471253",
+        "pass_rate": 0.675,
+        "passed": 27,
+        "run_id": "stretch-val-f80e73fcbb1841fc917bb7c263fbb3b2",
+        "total": 40
+      }
+    },
+    {
+      "added_line": "Chunk retains partial batch with nonpositive size rejected; moving average rejects invalid window when shorter than window.",
+      "candidate": "s2_cand_4",
+      "guard_ok": true,
+      "val": {
+        "avg_tokens_per_task": 499.73,
+        "config_hash": "5f639374050140c7fb0822b407af6ee6a22e52f452a4deb335084d283950d590",
+        "pass_rate": 0.725,
+        "passed": 29,
+        "run_id": "stretch-val-922972cd208a43aab949dbc8cb7ca079",
+        "total": 40
+      }
+    },
+    {
+      "added_line": "Keep partial batch and reject invalid size for chunk; reject invalid window on empty input for moving average; keep first occurrence in order for dedupe.",
+      "candidate": "s2_cand_5",
+      "guard_ok": true,
+      "val": {
+        "avg_tokens_per_task": 509.93,
+        "config_hash": "77fde0a4bcdd6229fced498d6aee46a7384f74aad464240a3c7939f1f734af20",
+        "pass_rate": 0.85,
+        "passed": 34,
+        "run_id": "stretch-val-cf255fc304654309a6b4018434694b5b",
+        "total": 40
+      }
+    }
+  ],
+  "conditions": {
+    "core_ledger_untouched": true,
+    "isolated_workspace": true,
+    "k_candidates": 5,
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "seed": 2311,
+    "val_b_tasks": 20,
+    "val_tasks": 40
+  },
+  "equal_strength_control": {
+    "candidates": [
+      {
+        "added_line": "Chunk: keep partial batch, reject invalid size. Moving average: reject invalid window, including empty. Variant alpha.",
+        "candidate": "s2_equiv_1",
+        "guard_ok": true,
+        "val": {
+          "avg_tokens_per_task": 498.7,
+          "config_hash": "1110ca652cf28f1159f805cf61808b64634f61130bc097c2136321038b67705d",
+          "pass_rate": 0.775,
+          "passed": 31,
+          "run_id": "stretch-val-67671e2b95de4a98bf16aade595c237f",
+          "total": 40
+        }
+      },
+      {
+        "added_line": "Chunk: keep partial batch, reject invalid size. Moving average: reject invalid window, including empty. Variant beta.",
+        "candidate": "s2_equiv_2",
+        "guard_ok": true,
+        "val": {
+          "avg_tokens_per_task": 499.62,
+          "config_hash": "1f8df391ab6b72e02c75a1c96cb3bcbedd9dd2b431bff144c07e92c3af267ac7",
+          "pass_rate": 0.85,
+          "passed": 34,
+          "run_id": "stretch-val-18daf838f8064aeca518a4e3e9790f4d",
+          "total": 40
+        }
+      },
+      {
+        "added_line": "Chunk: keep partial batch, reject invalid size. Moving average: reject invalid window, including empty. Variant gamma.",
+        "candidate": "s2_equiv_3",
+        "guard_ok": true,
+        "val": {
+          "avg_tokens_per_task": 498.43,
+          "config_hash": "0d0795e7218bc01fe879583220981366d8d0819f9022717981f18d8b5012b1c0",
+          "pass_rate": 0.75,
+          "passed": 30,
+          "run_id": "stretch-val-19b0fc4eb7e146dd8e2f32558948a37b",
+          "total": 40
+        }
+      },
+      {
+        "added_line": "Chunk: keep partial batch, reject invalid size. Moving average: reject invalid window, including empty. Variant delta.",
+        "candidate": "s2_equiv_4",
+        "guard_ok": true,
+        "val": {
+          "avg_tokens_per_task": 500.68,
+          "config_hash": "5161d70ba7410808bed65877bf20cabde47de1e8bdff10d7c685a7f13a41dce6",
+          "pass_rate": 0.775,
+          "passed": 31,
+          "run_id": "stretch-val-da581835c4d34e828a821aa352c68699",
+          "total": 40
+        }
+      },
+      {
+        "added_line": "Chunk: keep partial batch, reject invalid size. Moving average: reject invalid window, including empty. Variant epsilon.",
+        "candidate": "s2_equiv_5",
+        "guard_ok": true,
+        "val": {
+          "avg_tokens_per_task": 499.55,
+          "config_hash": "ba5a6d615235b5137cd8dde73428cdacea88bc500aa82476b8f8f489463ac6c8",
+          "pass_rate": 0.775,
+          "passed": 31,
+          "run_id": "stretch-val-59089a57651d49e2b4c77d4add513944",
+          "total": 40
+        }
+      }
+    ],
+    "note": "5 semantically equivalent variants with identical concept coverage, isolating selection optimism from true prompt differences under mock scoring.",
+    "selected_candidate": "s2_equiv_2",
+    "selected_val": {
+      "avg_tokens_per_task": 499.62,
+      "config_hash": "1f8df391ab6b72e02c75a1c96cb3bcbedd9dd2b431bff144c07e92c3af267ac7",
+      "pass_rate": 0.85,
+      "passed": 34,
+      "run_id": "stretch-val-18daf838f8064aeca518a4e3e9790f4d",
+      "total": 40
+    },
+    "selected_val_b": {
+      "avg_tokens_per_task": 492.55,
+      "config_hash": "1f8df391ab6b72e02c75a1c96cb3bcbedd9dd2b431bff144c07e92c3af267ac7",
+      "pass_rate": 0.8,
+      "passed": 16,
+      "run_id": "stretch-val_b-21cd1fc3a5714058a2744075df1fb5ec",
+      "total": 20
+    },
+    "val_minus_val_b_pp": 5.0
+  },
+  "selected_candidate": "s2_cand_5",
+  "selected_val": {
+    "avg_tokens_per_task": 509.93,
+    "config_hash": "77fde0a4bcdd6229fced498d6aee46a7384f74aad464240a3c7939f1f734af20",
+    "pass_rate": 0.85,
+    "passed": 34,
+    "run_id": "stretch-val-cf255fc304654309a6b4018434694b5b",
+    "total": 40
+  },
+  "selected_val_b": {
+    "avg_tokens_per_task": 502.25,
+    "config_hash": "77fde0a4bcdd6229fced498d6aee46a7384f74aad464240a3c7939f1f734af20",
+    "pass_rate": 0.9,
+    "passed": 18,
+    "run_id": "stretch-val_b-5235eaf1bdf3410d89ab790d870d7006",
+    "total": 20
+  },
+  "selection_rule": "Pick the candidate maximizing val pass_rate (passed / 40); break ties by lowest avg_tokens_per_task, then candidate name ascending.",
+  "simulation": {
+    "candidates": 5,
+    "command": "python tools/winners_curse.py",
+    "mean_best": 0.69013,
+    "optimism_bias_pp": 9.01,
+    "seed": 2311,
+    "tasks": 40,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "stretch_id": "S2",
+  "takeaway": "The Monte Carlo simulation with 5 equal candidates at true rate 60.0% on 40 tasks yields mean_best 69.01% (+9.01 pp optimism purely from picking the maximum). Both the main K=5 search and the equal-strength control illustrate that a winning val score must be re-measured once on an untouched split (val_b or held-out) rather than treated as an unbiased estimate.",
+  "title": "Winner's curse when selecting best of K = 5 candidates on val",
+  "val_minus_val_b_pp": -5.0
+}

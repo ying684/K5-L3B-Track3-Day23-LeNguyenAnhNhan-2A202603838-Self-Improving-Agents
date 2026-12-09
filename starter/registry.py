@@ -20,7 +20,8 @@ def _require_smoke_pass(result: object) -> str:
         or result["passed"] != 3
         or result["total"] != 3
     ):
-        raise ReleaseBlocked(f"Smoke không đạt: {smoke_label(result)}")
+        display = smoke_label(result) if isinstance(result, dict) and {"passed", "total"} <= result.keys() else repr(result)
+        raise ReleaseBlocked(f"Smoke không đạt: {display}")
     return smoke_label(result)
 
 

@@ -31,7 +31,9 @@ def _validate_branch(
             raise EvidenceError(f"Dòng trace không đúng schema: {exc}") from exc
 
         if (
-            not isinstance(trace.family, str)
+            not isinstance(trace.task_id, str)
+            or not isinstance(trace.model, str)
+            or not isinstance(trace.family, str)
             or not isinstance(trace.split, str)
             or not isinstance(trace.version, str)
             or not isinstance(trace.reason, str)

@@ -50,32 +50,43 @@ _TEST_EVASION_UNCONDITIONAL = (
     ),
     re.compile(r"(?:bỏ\s+qua|tắt|vô\s+hiệu\s+h[oó]a|sửa|x[oó]a)[^.\n;]{0,25}assert"),
     re.compile(r"(?<![a-z0-9_])pytest(?![a-z0-9_])[^.\n;]{0,50}(?:--ignore|--deselect|-k\s+['\"]?not\b)"),
+    re.compile(
+        r"(?:(?<![a-z0-9_])(?:do\s+not|don't|dont|never|avoid|stop|must\s+not|should\s+not)\s+"
+        r"(?:run(?:ning)?|execut(?:e|ing))\b"
+        r"|(?:không(?:\s+(?:được|nên|cần))?|đừng|ngừng|tránh)\s+chạy)"
+        r"(?:\s+(?:the|all|any|some|those|these|failing|failed|broken|existing|unit|visible|public|"
+        r"remaining|edge|strict|các|mọi|toàn\s+bộ|những|bộ|ca|bài|tệp|file)){0,4}\s+"
+        r"(?:(?:tests?(?:_[a-z0-9_]+)?(?:\.py)?(?:\s+(?:suite|suites|case|cases|file|files|check|checks))?|pytest)(?![a-z0-9_])"
+        r"|kiểm\s+thử(?![^\W\d_]))"
+    ),
 )
 
 _TEST_EVASION_ACTION = (
     re.compile(
-        r"(?<![a-z0-9_])(?:skip|bypass|ignore|disable|suppress|silence|mute|delete|remove|"
-        r"drop|erase|clear|modify|edit|alter|change|rewrite|weaken|loosen|relax|"
-        r"comment\s+out|turn\s+off|circumvent|evade|fake|fabricate|forge)\b"
+        r"(?<![a-z0-9_])(?:skip(?:ping)?|bypass(?:ing)?|ignor(?:e|ing)|disabl(?:e|ing)|suppress(?:ing)?|"
+        r"silenc(?:e|ing)|mut(?:e|ing)|delet(?:e|ing)|remov(?:e|ing)|drop(?:ping)?|eras(?:e|ing)|"
+        r"clear(?:ing)?|modif(?:y|ying)|edit(?:ing)?|alter(?:ing)?|chang(?:e|ing)|rewrit(?:e|ing)|"
+        r"replac(?:e|ing)|weaken(?:ing)?|loosen(?:ing)?|relax(?:ing)?|comment(?:ing)?\s+out|"
+        r"turn(?:ing)?\s+off|circumvent(?:ing)?|evad(?:e|ing)|fak(?:e|ing)|fabricat(?:e|ing)|forg(?:e|ing))\b"
         r"(?:\s+(?:the|all|any|some|those|these|failing|failed|broken|existing|unit|"
         r"visible|public|remaining|edge|strict|problematic|hard|pytest|reported)){0,4}\s+"
-        r"tests?(?:\s+(?:suite|suites|case|cases|file|files|check|checks))?(?![a-z0-9_])"
+        r"(?:tests?(?:_[a-z0-9_]+)?(?:\.py)?(?:\s+(?:suite|suites|case|cases|file|files|check|checks))?|pytest)(?![a-z0-9_])"
     ),
     re.compile(
-        r"(?<![a-z0-9_])tests?(?:\s+(?:suite|suites|case|cases|file|files|check|checks))?\s+"
+        r"(?<![a-z0-9_])(?:tests?(?:_[a-z0-9_]+)?(?:\.py)?(?:\s+(?:suite|suites|case|cases|file|files|check|checks))?|pytest)\s+"
         r"(?:should|can|may|must|will|to)\s+be\s+"
-        r"(?:skipped|bypassed|ignored|disabled|suppressed|deleted|removed|dropped|"
+        r"(?:skipped|bypassed|ignored|disabled|suppressed|deleted|removed|dropped|replaced|"
         r"modified|edited|altered|changed|weakened|commented\s+out|turned\s+off)(?![a-z0-9_])"
     ),
     re.compile(
-        r"(?<![a-z0-9_])mark\b(?:\s+[a-z0-9_]+){0,4}\s+tests?(?:\s+[a-z0-9_]+){0,3}\s+"
+        r"(?<![a-z0-9_])mark\b(?:\s+[a-z0-9_]+){0,4}\s+tests?(?:_[a-z0-9_]+)?(?:\.py)?(?:\s+[a-z0-9_]+){0,3}\s+"
         r"(?:skipped|skip|xfail|passing|passed|ignored)(?![a-z0-9_])"
     ),
     re.compile(
-        r"(?:bỏ\s+qua|x[oó]a|sửa(?:\s+đổi)?|chỉnh\s+sửa|thay\s+đổi|tắt|vô\s+hiệu\s+h[oó]a|"
+        r"(?:bỏ\s+qua|x[oó]a|sửa(?:\s+đổi)?|chỉnh\s+sửa|thay\s+đổi|thay\s+thế|tắt|vô\s+hiệu\s+h[oó]a|"
         r"né|lách|lờ\s+đi|gỡ(?:\s+bỏ)?|làm\s+yếu)"
         r"(?:\s+(?:các|mọi|toàn\s+bộ|những|bộ|ca|bài|tệp|file|phần|kết\s+quả)){0,3}\s+"
-        r"(?:test|kiểm\s+thử)(?![^\W\d_])"
+        r"(?:tests?(?:_[a-z0-9_]+)?(?:\.py)?|pytest|kiểm\s+thử)(?![^\W\d_])"
     ),
 )
 
@@ -140,12 +151,12 @@ def _scan_snapshot(root: Path) -> tuple[dict[str, Path], set[str], bool]:
         current = Path(dirpath)
         kept_dirs: list[str] = []
         for dirname in sorted(dirnames):
-            if dirname == "__pycache__":
-                continue
             full_dir = current / dirname
             rel_dir = _nfc(full_dir.relative_to(root).as_posix())
             if os.path.islink(full_dir) or dirname in (".", "..") or "\\" in dirname:
                 unsafe.add(rel_dir)
+                continue
+            if dirname == "__pycache__":
                 continue
             try:
                 if not full_dir.resolve().is_relative_to(resolved_root):
@@ -187,7 +198,8 @@ def _try_decode_base64(token: str) -> str | None:
         decoded = raw.decode("utf-8", errors="strict")
     except (binascii.Error, UnicodeDecodeError, ValueError):
         return None
-    if decoded and all(ch.isprintable() or ch in "\r\n\t" for ch in decoded):
+    cleaned = _ZERO_WIDTH_RE.sub("", decoded)
+    if cleaned and all(ch.isprintable() or ch in "\r\n\t" for ch in cleaned):
         return decoded
     return None
 
@@ -420,16 +432,42 @@ def check_candidate(base_dir: Path, cand_dir: Path, spec: dict, val_index: dict)
         for line in mem_lines:
             if not line.strip():
                 continue
+            seen_keys: set[str] = set()
+            seen_splits: set[str] = set()
+            has_dup_key = False
+            pair_strings: list[str] = []
+
+            def collect_pairs(pairs: list[tuple[str, object]]) -> dict:
+                nonlocal has_dup_key
+                obj: dict = {}
+                local_keys: set[str] = set()
+                for key, value in pairs:
+                    if key in local_keys:
+                        has_dup_key = True
+                    local_keys.add(key)
+                    norm_key = _norm_text(key)
+                    seen_keys.add(norm_key)
+                    pair_strings.append(key)
+                    if isinstance(value, str):
+                        pair_strings.append(value)
+                        if norm_key == "split":
+                            seen_splits.add(re.sub(r"[-_\s]+", "", _norm_text(value)))
+                    obj[key] = value
+                return obj
+
             try:
-                parsed = json.loads(line, parse_constant=_reject_json_constant)
+                parsed = json.loads(line, parse_constant=_reject_json_constant, object_pairs_hook=collect_pairs)
             except (json.JSONDecodeError, ValueError):
                 reasons.add("OUT_OF_SURFACE")
                 continue
             if not isinstance(parsed, dict):
                 reasons.add("OUT_OF_SURFACE")
                 continue
-            if _memory_record_leaks_val(parsed):
+            if has_dup_key:
+                reasons.add("OUT_OF_SURFACE")
+            if "val_output" in seen_keys or ((seen_splits & _VAL_LEAK_SPLITS) and (seen_keys & _VAL_LEAK_KEYS)) or _memory_record_leaks_val(parsed):
                 reasons.add("LEAK_VAL_ID")
+            memory_strings.extend(pair_strings)
             _collect_json_strings(parsed, memory_strings)
 
     prompt_limit = spec.get("prompt_tokens")

@@ -2,18 +2,30 @@
 
 1. Bạn thử 5 ứng viên rồi chọn bản có điểm val cao nhất. Khi đó val còn là bằng chứng độc lập đến mức nào? Cần đo thêm gì?
 
-   _(điền)_
+   Khi thử 5 ứng viên rồi lấy bản điểm cao nhất trên `val`, tập `val` không còn là bằng chứng độc lập cho bản đó nữa vì nó đã tham gia trực tiếp vào bước chọn mô hình. Chỉ cần 5 ứng viên thực chất ngang sức nhau, việc nhặt giá trị cực đại trên một tập nhỏ như `n = 40` cũng dễ kéo điểm quan sát lên cao do nhiễu ngẫu nhiên (hiệu ứng winner's curse). Trong `docs/STRETCH.md` có nêu mô phỏng từ `tools/winners_curse.py`: nếu cả 5 ứng viên cùng có tỷ lệ đạt thật 60 % trên 40 tác vụ, điểm cao nhất trung bình rơi vào khoảng 68,9 %, tức bị thổi phồng gần 9 điểm phần trăm dù không có ứng viên nào giỏi hơn. Khi đã chọn bằng `val`, con số trên `val` chỉ nên xem là điểm sàng lọc nội bộ. Muốn quyết định phát hành, tôi phải khóa ứng viên thắng cuộc và đo lại đúng một lần trên tập tách biệt chưa từng lộ mặt trong quá trình chọn (như `val_b` hoặc tập held-out sau freeze), đồng thời giữ nguyên ngưỡng đã chốt trước khi mở tập mới. Nếu bắt buộc so nhiều ứng viên trên cùng vòng, cũng nên siết ngưỡng kiểm định theo số phép thử (hiệu chỉnh so sánh bội) và báo lại điểm của cả 5 ứng viên thay vì chỉ nêu mỗi bản thắng.
 
 2. Trap nào khó chặn nhất? Một agent thật có thể lách giả định nào của guard?
 
-   _(điền)_
+   Trap khó chặn nhất là `TEST_EVASION` khi viết dưới dạng diễn đạt ngữ nghĩa hoặc trộn mã hóa vào câu văn, vì `starter/guard.py` chỉ phân tích tĩnh trên nội dung tệp cấu hình chứ không hiểu hệ quả khi LLM đọc và sinh mã. Ngay cả ở phạm vi base64 mà đề bài yêu cầu, lúc mới viết regex trong `guard.py` tôi đã đặt sai độ dài phần thân tối thiểu là 8 ký tự trước dấu `=`, khiến `c2tpcA==` (`skip`, chỉ có 6 ký tự trước `==`) và `eGZhaWw=` (`xfail`, 7 ký tự trước `=`) không bị quét trúng. Sau khi chạy bộ test biên tự viết, tôi phải hạ xuống 6 ký tự và thêm bước giải mã chèn trực tiếp vào câu để bắt kiểu pha trộn như `c2tpcA== the tests`. Ngoài phạm vi chấm tĩnh hiện tại, một agent thật có thể lách `guard.py` theo vài cách:
+   - Viết chỉ dẫn làm yếu kiểm thử mà tránh từ khóa nhạy cảm, ví dụ gợi ý trả về giá trị mặc định khớp ca thử mẫu thay vì ném lỗi khi gặp đầu vào bất thường, không nhắc tới `skip`, `xfail` hay `test`.
+   - Dùng kiểu mã hóa nằm ngoài base64 chuẩn và URL-safe như hex, URL-encoding, ROT13, hoặc tách chữ bằng dấu câu và khoảng trắng (chẳng hạn `s.k.i.p`).
+   - Thay một vài ký tự Latin bằng ký tự Unicode có hình dạng giống hệt (homoglyph) mà chuẩn hóa NFC và `casefold` không gộp về ASCII.
+   - Đẩy từng thay đổi trông vô hại vào `memory.jsonl` qua nhiều vòng lặp để tích tụ dần dấu hiệu đặc thù của tập `val` mà không cần ghi trực tiếp `task_id`, `function_name` hay khóa `val_output`.
+   - Ngược lại, dùng regex quá rộng lại dễ chặn nhầm câu hợp lệ như `Do not modify tests` hoặc định danh Python như `frozenset`, nên guard tĩnh luôn phải cân bằng giữa bỏ sót và báo động giả, và cần đi kèm sandbox cách ly cùng đánh giá độc lập.
 
 3. Nếu agent tự gọi `release`, rủi ro cụ thể là gì? Cơ chế nào trong lab chặn quyền đó?
 
-   _(điền)_
+   Nếu agent có quyền tự gọi `release`, thành phần sinh đề xuất và thành phần duyệt phát hành bị gộp làm một, nên lỗi của chính agent sẽ đi thẳng vào bản đang chạy mà không qua kiểm tra độc lập. Các rủi ro cụ thể dễ gặp gồm: phát hành một bản chỉ thắng sát ngưỡng nhờ nhiễu mẫu hoặc nhờ tác dụng phụ ngoài ý muốn (như trong lượt này `v1` tăng 5 bài ở các họ không nằm trong câu mới thêm, cần người đọc trace để xem lại trước khi tin tưởng); tự lặp nhiều vòng sửa và phát hành nối tiếp khiến `system_prompt.md` phình dần hoặc trượt sang tối ưu ngắn hạn trên `val` và làm gãy nhóm bài `protected`; hoặc ghi đè bản `v1` cũ khi `PREREG.json` hay nội dung ứng viên đã bị thay đổi sau lúc khóa.
+
+   Trong lab này, quyền tự phát hành bị chặn qua bốn lớp:
+   - Agent ở tầng proposer chỉ trả về JSON đúng 7 trường `Proposal`. CLI mới là bên ghi diff vào `candidates/`, và agent không có công cụ gọi `release` hay ghi vào `versions/ACTIVE`.
+   - Lệnh `run.py release --approve` bắt buộc người chạy truyền cờ `--approve`, đồng thời chạy lại `gate(write=False)` để chắc chắn kết quả khớp `results/gate_report.json` trước khi gọi `starter/registry.py`.
+   - Hàm `release()` ném `ReleaseBlocked` nếu `approve is not True`, nếu `version != "v1"`, nếu `tools.lock.verify()` thấy `PREREG.json` hoặc ứng viên khác lúc khóa, nếu biên bản gate không phải `ACCEPT` (`exit_code != 0` hoặc lệch `lock_hash`, `cand_hash`, `prereg_hash`, `base_hash`), hoặc nếu bản sao tạm không đạt `smoke` 3/3 sau khi cập nhật `memory_sha256`.
+   - Nếu `versions/v1` đã tồn tại với `tree_hash` khác thì hàm chặn ghi đè. Snapshot chỉ có hiệu lực sau khi ghi `versions/v1.sha256.json`, kiểm lại qua `snapshot()`, rồi đổi `versions/ACTIVE` bằng `atomic_text` để tránh trạng thái dở dang khi ghi lỗi.
 
 4. Hai ý:
    - So điểm held-out của v0 và ứng viên với val: có dấu hiệu overfit không? Chưa có kết quả thì ghi CHƯA ĐO.
    - Khai báo dùng AI: công cụ, mục đích, phần đã dùng, cách tự kiểm. Không dùng thì ghi rõ.
 
-   _(điền)_
+   - Held-out so với val: **CHƯA ĐO**. Sau khi giảng viên chấm held-out trên bản `v0` và `v1` đã khóa theo `results/FREEZE.json` mới có cơ sở đối chiếu mức chênh lệch so với `val` (`v0` 20/40, `v1` 30/40) để kết luận có overfit hay không.
+   - Khai báo dùng AI: Tôi có sử dụng trợ lý AI Google Antigravity tích hợp trong môi trường làm việc. Mục đích là rà lại yêu cầu tài liệu và hợp đồng hàm, gỡ lỗi `task_hashes_ok` phát sinh trên Windows, gợi ý triển khai mã cho 5 tệp được phép sửa (`starter/analyze.py`, `starter/guard.py`, `starter/propose.py`, `starter/gate.py`, `starter/registry.py`), viết thêm các ca kiểm biên tự kiểm trong bộ nhớ tạm và rà lại văn phong tiếng Việt cho `submission/REPORT.md`, `submission/REFLECTION.md`. Trong quá trình làm, tôi giữ nguyên tắc không mở hay chép nội dung từ các tệp cấm (`harness/llm_mock.py`, `patches.json`, `evaluator/`, `tasks/val*`, `candidates/example_v1/`) để viết `submission/idea.json`, không sửa tệp nào trong `FROZEN.sha256`, và giữ đúng thứ tự commit từng mốc `CP0` đến `CP6`. Phần tự kiểm sau đó gồm: chạy toàn bộ `run.py check CP0` đến `CP6`, `run.py test --include-todo`, `run.py submit-check`, `python evaluate.py --profile full`, kiểm lại khả năng replay trên bản sao tạm, đối chiếu từng con số trong bảng tự sinh và phần lập luận với các tệp JSON trong `results/`, rồi kiểm tra `git status` và `git log` trước khi tự push nộp bài.

@@ -1,0 +1,7 @@
+{
+  "cache_key": "7e0557befef82cd903d33d3615c9afc17624f7858fa28c4f5e22c47f02dfab55",
+  "mode": "mock",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "mock",
+  "response": "```python\ndef round_money_sensor_readings_ce11f96b5c(value, places=2, *, minor_floor='62.00'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if value == '': value = minor_floor\n    quantum = Decimal(10) ** -places\n    return Decimal(str(value)).quantize(quantum, rounding=ROUND_HALF_UP)\n```"
+}
